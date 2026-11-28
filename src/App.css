@@ -171,3 +171,17 @@
   font-weight: bold;
   color: #dc2626;
 }
+
+
+/* Estado de erro - Fase 4 */
+
+.mensagem-erro {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  font-weight: bold;
+}

@@ -6,12 +6,24 @@ import CardManga from './CardManga'
 function ListaMangas() {
   const [mangas, setMangas] = useState<Manga[]>([])
   const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState('')
 
   useEffect(() => {
-    fetch('/mangas.json')
-      .then((resposta) => resposta.json())
+    fetch('/arquivo-inexistente.json')
+      .then((resposta) => {
+        if (!resposta.ok) {
+          throw new Error('Falha na requisição')
+        }
+
+        return resposta.json()
+      })
       .then((dados: Manga[]) => {
         setMangas(dados)
+      })
+      .catch(() => {
+        setErro('Não foi possível carregar os mangás. Tente novamente mais tarde.')
+      })
+      .finally(() => {
         setCarregando(false)
       })
   }, [])
@@ -22,8 +34,12 @@ function ListaMangas() {
       <p>Confira nossas recomendações de leitura.</p>
 
       {carregando ? (
-        <p className="mensagem-carregando">
+        <p className="mensagem-carregando" role="status">
           Carregando mangás...
+        </p>
+      ) : erro ? (
+        <p className="mensagem-erro" role="alert">
+          {erro}
         </p>
       ) : (
         <div className="grade-mangas">
