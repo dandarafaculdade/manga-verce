@@ -225,3 +225,318 @@
   padding: 30px;
   font-weight: bold;
 }
+
+/* Refinamento visual - MangaVerse */
+
+body {
+  background-color: #f8f7f4;
+}
+
+.card-manga,
+.card-personagem {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.card-manga:hover,
+.card-personagem:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.13);
+}
+
+.capa-manga {
+  height: 300px;
+  background: linear-gradient(145deg, #efebe5, #ddd7cf);
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.capa-manga img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.card-manga:hover .capa-manga img {
+  transform: scale(1.04);
+}
+
+.informacoes-manga {
+  padding: 22px;
+}
+
+.informacoes-manga h3 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.informacoes-manga p {
+  color: #525252;
+  line-height: 1.6;
+}
+
+.botao-favorito {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botao-favorito:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+.area-busca {
+  max-width: 700px;
+  padding: 24px;
+  margin: 30px auto;
+  background-color: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.area-busca input {
+  border: 1px solid #d4d4d4;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+.resultado-busca {
+  color: #737373;
+}
+
+.grade-mangas,
+.grade-personagens {
+  gap: 24px;
+}
+
+.card-personagem img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+}
+
+.biblioteca,
+.personagens {
+  margin-bottom: 60px;
+}
+
+/* Ajuste das capas e alinhamento dos cards */
+
+.capa-manga {
+  height: auto;
+  aspect-ratio: 2 / 3;
+  background: none;
+  overflow: hidden;
+}
+
+.capa-manga img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-manga {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 12px;
+}
+
+.informacoes-manga {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
+.informacoes-manga h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.botao-favorito {
+  margin-top: auto;
+}
+
+.informacoes-manga p:last-of-type {
+  margin-bottom: 18px;
+}
+
+/* Refinamento dos personagens */
+
+.grade-personagens {
+  max-width: 1000px;
+  margin: 30px auto;
+  gap: 24px;
+}
+
+.card-personagem {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-personagem > div:first-child {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: none;
+  border: none;
+  overflow: hidden;
+}
+
+.card-personagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.3s ease;
+}
+
+.card-personagem:hover img {
+  transform: scale(1.05);
+}
+
+.informacoes-personagem {
+  padding: 20px;
+}
+
+.informacoes-personagem h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.informacoes-personagem p {
+  color: #525252;
+}
+
+/* Cabecalho e banner principal */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.cabecalho {
+  background-color: #ffffff;
+  border: none;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cabecalho a {
+  transition: color 0.2s ease;
+}
+
+.cabecalho a:hover {
+  color: #dc2626;
+}
+
+.destaque {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+}
+
+.destaque-conteudo {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.destaque-etiqueta {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.destaque h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+
+.destaque h1 span {
+  color: #dc2626;
+}
+
+.destaque p {
+  color: #525252;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.botao-explorar {
+  display: inline-block;
+  padding: 15px 24px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.botao-explorar:hover {
+  background-color: #b91c1c;
+}
+
+.destaque-imagem {
+  min-height: 250px;
+  overflow: hidden;
+}
+
+.destaque-imagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .destaque {
+    grid-template-columns: 55% 45%;
+  }
+
+  .destaque-conteudo {
+    padding: 40px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .destaque-conteudo {
+    padding: 55px;
+  }
+
+  .destaque-imagem {
+    min-height: 400px;
+  }
+}

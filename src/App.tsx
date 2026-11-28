@@ -12,15 +12,34 @@ function App() {
 
       <main>
         <section id="inicio" className="destaque">
-          <h2>Explore o universo dos mangás</h2>
-          <p>
-            Descubra recomendações de mangás japoneses
-            e conheça personagens de diferentes histórias.
-          </p>
+          <div className="destaque-conteudo">
+            <span className="destaque-etiqueta">
+              O universo japonês em suas mãos
+            </span>
+
+            <h1>
+              Explore o universo dos <span>mangás.</span>
+            </h1>
+
+            <p>
+              Descubra novas histórias, conheça personagens
+              incríveis e encontre sua próxima leitura favorita.
+            </p>
+
+            <a href="#mangas" className="botao-explorar">
+              Explorar mangás →
+            </a>
+          </div>
+
+          <div className="destaque-imagem">
+            <img
+              src="/banner-manga.jpg"
+              alt="Colagem de mangás japoneses"
+            />
+          </div>
         </section>
 
         <ListaMangas />
-
         <ListaPersonagens />
       </main>
 
