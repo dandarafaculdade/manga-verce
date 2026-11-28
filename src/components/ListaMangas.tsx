@@ -7,9 +7,10 @@ function ListaMangas() {
   const [mangas, setMangas] = useState<Manga[]>([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [busca, setBusca] = useState('')
 
   useEffect(() => {
-    fetch('/arquivo-inexistente.json')
+    fetch('/mangas.json')
       .then((resposta) => {
         if (!resposta.ok) {
           throw new Error('Falha na requisição')
@@ -28,6 +29,14 @@ function ListaMangas() {
       })
   }, [])
 
+  const termoBusca = busca.trim().toLowerCase()
+
+  const mangasFiltrados = mangas.filter((manga) =>
+    manga.titulo.toLowerCase().includes(termoBusca) ||
+    manga.autor.toLowerCase().includes(termoBusca) ||
+    manga.genero.toLowerCase().includes(termoBusca)
+  )
+
   return (
     <section id="mangas" className="biblioteca">
       <h2>Biblioteca de Mangás</h2>
@@ -42,11 +51,35 @@ function ListaMangas() {
           {erro}
         </p>
       ) : (
-        <div className="grade-mangas">
-          {mangas.map((manga) => (
-            <CardManga key={manga.id} manga={manga} />
-          ))}
-        </div>
+        <>
+          <div className="area-busca">
+            <label htmlFor="busca-mangas">Buscar mangás</label>
+
+            <input
+              id="busca-mangas"
+              type="search"
+              placeholder="Digite um título, autor ou gênero..."
+              value={busca}
+              onChange={(evento) => setBusca(evento.target.value)}
+            />
+
+            <p className="resultado-busca">
+              {mangasFiltrados.length} mangá(s) encontrado(s)
+            </p>
+          </div>
+
+          {mangasFiltrados.length === 0 ? (
+            <p className="mensagem-sem-resultados">
+              Nenhum mangá encontrado.
+            </p>
+          ) : (
+            <div className="grade-mangas">
+              {mangasFiltrados.map((manga) => (
+                <CardManga key={manga.id} manga={manga} />
+              ))}
+            </div>
+          )}
+        </>
       )}
     </section>
   )
