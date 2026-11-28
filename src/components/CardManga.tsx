@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Manga } from '../data/tipos'
 
 type CardMangaProps = {
@@ -7,7 +6,15 @@ type CardMangaProps = {
 }
 
 function CardManga({ manga }: CardMangaProps) {
-  const [favorito, setFavorito] = useState(false)
+  const chave = `manga-favorito-${manga.id}`
+
+  const [favorito, setFavorito] = useState(() => {
+    return localStorage.getItem(chave) === 'true'
+  })
+
+  useEffect(() => {
+    localStorage.setItem(chave, String(favorito))
+  }, [favorito, chave])
 
   function alternarFavorito() {
     setFavorito(!favorito)
